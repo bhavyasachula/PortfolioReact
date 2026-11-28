@@ -40,7 +40,7 @@
   position: relative;
   z-index: 1;
   max-width: 100%;
-  overflow-x: auto;
+  overflow-x: visible;
   overflow-y: visible;
   padding: 16px 0;
   scrollbar-width: none;

@@ -20,7 +20,8 @@ import { FileTerminal, ImageOff } from 'lucide-react';
 import { Link } from 'react-scroll';
 import ScrollRuler from "./components/ScrollRuler.jsx";
 import Certificates from './components/Certificates.jsx';
-
+import ChromeOrbit from './components/ChromeOrbit.jsx'
+import Topography from './components/Topography.jsx'
 function App() {
   const invoiceDispatcherData = {
   title: "Invoice Dispatcher Agent",
@@ -98,7 +99,6 @@ const imageLinks = [
    <>
   <ScrollRuler />
   <div className="main" id="home" style={{ width: '100%', height: '850px', position: 'relative'  }}>
-    
   <Navbar></Navbar>
  {/* <LightTunnel 
     cableColor="#da0dfe"
@@ -132,7 +132,7 @@ const imageLinks = [
 
 
 
-  <GhostFibers
+  {/* <GhostFibers
     glowColor="#ff6a1a"
     layers={3}
     twist={0.75}
@@ -168,7 +168,28 @@ const imageLinks = [
     mouseStrength={1}
     pulseOnClick
     lightMode={false}
+/> */}
+  <Topography
+    color="#e70aa4"
+    lineCount={29}
+    lineWidth={1.8}
+    elevation={1}
+    foreground={0.21}
+    tilt={18}
+    speed={0.4}
+    direction="forward"
+    glow={1.1}
+    depthOfField={0.44}
+    fog={0.35}
+    hoverEffect="lift"
+    clickEffect="pulse"
+    morph={0.26}
+    brightness={1.1}
+    mouseStrength={0.4}
+    markers="dots"
 />
+
+
  <div className='HeroText select-none' >
   HI,I m BHAVYA
 </div> 
@@ -197,6 +218,10 @@ const imageLinks = [
       <div className='proHeading text-white text-center w-[70%]'>{"{Get In Touch.}"}</div>
     </div>
   <NewContact></NewContact>
+
+ {/* <ChromeOrbit offsetX={1.60} offsetY={-0.15} scale={1.2}></ChromeOrbit> */}
+ 
+
  </>
   )
 }

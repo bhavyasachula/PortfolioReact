@@ -129,7 +129,7 @@ export default function About() {
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40"
         style={{
-          background: "linear-gradient(to bottom, transparent, #0b0b0d)",
+          background: "linear-gradient(to bottom, transparent, #080808)",
         }}
       />
      

@@ -132,7 +132,8 @@ export default function BackspaceKey({ onPress, listen = true }) {
               "inset -1px 0 0 rgba(0,0,0,0.2)",
             ].join(","),
             color: "#eceef1",
-            font: "600 11px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+            font: "600 11px/1",
+            fontFamily:"Space Grotesk",
             letterSpacing: "0.04em",
             textAlign: "left",
           }}

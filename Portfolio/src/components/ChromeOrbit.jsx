@@ -6,19 +6,27 @@ import "./chrome.css";
 
 const CONFIG = {
   rings: 4,
-  spacing: 0.11,
+  spacing: 0.09,
   bandWidth: 0.085,
   bandThickness: 0.03,
   roughness: 0.06,
   iridescence: 0.25,
-  speed: 1.10,
+  speed: 0.5,
   tilt: 18,
   parallax: 1,
-  gelA: "#3107ec",
-  gelB: "#dc90c6",
   intro: true,
   interactive: true,
+  labelOffset: 0.36, // distance of each chip from its ring (world units)
 };
+
+const SOCIALS = [
+  { label: "GitHub", href: "https://github.com/bhavyasachula" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/bhavyasachula" },
+  { label: "X", href: "https://x.com/SachulaBhavya" },
+  { label: "LeetCode", href: "https://leetcode.com/SabkaBaaap" },
+];
+
+const LABEL_ANGLES = [0.2, 1.75, 3.3, 4.85];
 
 const RING_ROTATIONS = [
   [0.1, 0.12, 0.12],
@@ -34,7 +42,10 @@ const RING_SPEEDS = [
   [-0.37, 0.18, 0.32],
 ];
 
-// Static prefiltered env, rendered once (frames={1})
+const R = 1.18;
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+
 function ChromeEnvironment() {
   return (
     <Environment resolution={512} frames={1} background={false}>
@@ -42,16 +53,14 @@ function ChromeEnvironment() {
       <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 5, -6]} scale={[14, 2.5, 1]} />
       <Lightformer form="rect" intensity={4} color="#ffffff" position={[-6, 1, 2]} rotation={[0, Math.PI / 2.5, 0]} scale={[8, 1.2, 1]} />
       <Lightformer form="rect" intensity={5} color="#ffffff" position={[6, 0, 3]} rotation={[0, -Math.PI / 2.5, 0]} scale={[10, 0.8, 1]} />
-      <Lightformer form="rect" intensity={4} color={CONFIG.gelA} position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
-      <Lightformer form="rect" intensity={4} color={CONFIG.gelB} position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
+      <Lightformer form="rect" intensity={3} color="#f2ede0" position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
+      <Lightformer form="rect" intensity={3} color="#f2ede0" position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
       <Lightformer form="ring" intensity={2.5} color="#ffffff" position={[0, 0, 7]} scale={4} />
     </Environment>
   );
 }
 
-// Lathe + rounded-rect profile: smooth normals, lighter segment count
 function createRingGeometry() {
-  const R = 1.18;
   const w = CONFIG.bandWidth / 2;
   const h = CONFIG.bandThickness / 2;
   const cr = Math.min(w, h) * 0.6;
@@ -72,30 +81,60 @@ function createRingGeometry() {
   return new THREE.LatheGeometry(pts, 192);
 }
 
-function ChromeRing({ index, elapsed, size }) {
+function ChromeRing({ index, elapsed, size, speed, ui }) {
   const meshRef = useRef();
+  const inner = useRef(); // point on the ring
+  const outer = useRef(); // where the chip floats
   const geometry = useMemo(() => createRingGeometry(), []);
   useEffect(() => () => geometry.dispose(), [geometry]);
 
-  const speed = RING_SPEEDS[index];
+  const rs = RING_SPEEDS[index];
   const ringPosition = index - (CONFIG.rings - 1) / 2;
-  const baseScale = ((1.18 + ringPosition * CONFIG.spacing) / 1.18) * size;
+  const baseScale = ((R + ringPosition * CONFIG.spacing) / R) * size;
+  const ang = LABEL_ANGLES[index];
+  const c = Math.cos(ang);
+  const s = Math.sin(ang);
 
-  useFrame((_, rawDelta) => {
+  useFrame((state, rawDelta) => {
     const mesh = meshRef.current;
     if (!mesh) return;
     const delta = Math.min(rawDelta, 1 / 30);
+    const k = CONFIG.speed * speed.current * delta;
 
-    mesh.rotation.x += speed[0] * CONFIG.speed * delta;
-    mesh.rotation.y += speed[1] * CONFIG.speed * delta;
-    mesh.rotation.z += speed[2] * CONFIG.speed * delta;
+    mesh.rotation.x += rs[0] * k;
+    mesh.rotation.y += rs[1] * k;
+    mesh.rotation.z += rs[2] * k;
 
-    if (CONFIG.intro) {
-      const p = Math.min(elapsed.current / 1.5, 1);
-      mesh.scale.setScalar(baseScale * (1 - Math.pow(1 - p, 4)));
-    } else {
-      mesh.scale.setScalar(baseScale);
-    }
+    const p = Math.min(elapsed.current / 1.5, 1);
+    mesh.scale.setScalar(CONFIG.intro ? baseScale * (1 - Math.pow(1 - p, 4)) : baseScale);
+
+    // chip + leader line: project to screen, clamp inside the canvas
+    const chip = ui.current.chips[index];
+    const line = ui.current.lines[index];
+    if (!chip || !line || !inner.current || !outer.current) return;
+    const { camera, size: px } = state;
+
+    inner.current.getWorldPosition(_a).project(camera);
+    outer.current.getWorldPosition(_b).project(camera);
+    const ix = (_a.x * 0.5 + 0.5) * px.width;
+    const iy = (-_a.y * 0.5 + 0.5) * px.height;
+    let ox = (_b.x * 0.5 + 0.5) * px.width;
+    let oy = (-_b.y * 0.5 + 0.5) * px.height;
+
+    const hw = chip.offsetWidth / 2 + 8;
+    const hh = chip.offsetHeight / 2 + 8;
+    ox = Math.min(px.width - hw, Math.max(hw, ox));
+    oy = Math.min(px.height - hh, Math.max(hh, oy));
+
+    chip.style.transform = `translate(${ox}px, ${oy}px) translate(-50%, -50%)`;
+    line.setAttribute("x1", ix);
+    line.setAttribute("y1", iy);
+    line.setAttribute("x2", ox);
+    line.setAttribute("y2", oy);
+
+    const o = String(Math.max(0, (p - 0.6) / 0.4));
+    chip.style.opacity = o;
+    line.style.opacity = o;
   });
 
   return (
@@ -106,7 +145,7 @@ function ChromeRing({ index, elapsed, size }) {
       scale={CONFIG.intro ? 0.0001 : baseScale}
     >
       <meshPhysicalMaterial
-        color="#afb3d5"
+        color="#d8d6d0"
         metalness={1}
         roughness={CONFIG.roughness}
         clearcoat={1}
@@ -116,18 +155,24 @@ function ChromeRing({ index, elapsed, size }) {
         iridescenceThicknessRange={[100, 600]}
         envMapIntensity={1.6}
       />
+      <object3D ref={inner} position={[c * R, 0, s * R]} />
+      <object3D ref={outer} position={[c * (R + CONFIG.labelOffset), 0, s * (R + CONFIG.labelOffset)]} />
     </mesh>
   );
 }
 
-function OrbitSystem({ elapsed, offsetX, offsetY, size }) {
+function OrbitSystem({ elapsed, offsetX, offsetY, size, ui, hover }) {
   const groupRef = useRef();
+  const speed = useRef(1);
 
   useFrame((state, rawDelta) => {
     const group = groupRef.current;
     if (!group) return;
     const delta = Math.min(rawDelta, 1 / 30);
     elapsed.current += delta;
+
+    // hovering a chip slows the rings so it's easy to click
+    speed.current = THREE.MathUtils.damp(speed.current, hover.current ? 0.12 : 1, 4, delta);
 
     const targetX =
       THREE.MathUtils.degToRad(CONFIG.tilt) +
@@ -143,21 +188,21 @@ function OrbitSystem({ elapsed, offsetX, offsetY, size }) {
   return (
     <group ref={groupRef}>
       {Array.from({ length: CONFIG.rings }, (_, i) => (
-        <ChromeRing key={i} index={i} elapsed={elapsed} size={size} />
+        <ChromeRing key={i} index={i} elapsed={elapsed} size={size} speed={speed} ui={ui} />
       ))}
     </group>
   );
 }
 
-function ChromeScene({ offsetX, offsetY, size }) {
+function ChromeScene({ offsetX, offsetY, size, ui, hover }) {
   const elapsed = useRef(0);
   return (
     <>
-      <color attach="background" args={["#0b0b0d"]} />
+      <color attach="background" args={["#080808"]} />
       <ChromeEnvironment />
-      <ambientLight intensity={0.2} />
+      <ambientLight intensity={0.1} />
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
-      <OrbitSystem elapsed={elapsed} offsetX={offsetX} offsetY={offsetY} size={size} />
+      <OrbitSystem elapsed={elapsed} offsetX={offsetX} offsetY={offsetY} size={size} ui={ui} hover={hover} />
     </>
   );
 }
@@ -165,18 +210,20 @@ function ChromeScene({ offsetX, offsetY, size }) {
 export default function ChromeOrbit({
   className = "",
   style = {},
-  offsetX = 0.59,
-  offsetY = -0.31,
+  offsetX = 0,
+  offsetY = 0,
   scale = 0.97,
+  socials = SOCIALS,
 }) {
   const wrapRef = useRef();
+  const ui = useRef({ chips: [], lines: [] });
+  const hover = useRef(false);
   const [inView, setInView] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
-  const isMobile =
-    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
   const [dpr, setDpr] = useState(isMobile ? 1 : 1.5);
+  const list = socials.slice(0, CONFIG.rings);
 
-  // Stop rendering entirely when offscreen
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
@@ -188,7 +235,6 @@ export default function ChromeOrbit({
     return () => io.disconnect();
   }, []);
 
-  // Stop rendering when tab is hidden
   useEffect(() => {
     const h = () => setTabVisible(!document.hidden);
     document.addEventListener("visibilitychange", h);
@@ -196,7 +242,7 @@ export default function ChromeOrbit({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`chrome-orbit ${className}`} style={{ width: "100%", height: "850px" }}>
+    <div ref={wrapRef} className={`chrome-orbit ${className}`} style={style}>
       <Canvas
         frameloop={inView && tabVisible ? "always" : "never"}
         dpr={dpr}
@@ -213,8 +259,29 @@ export default function ChromeOrbit({
           onDecline={() => setDpr(1)}
           onIncline={() => setDpr(isMobile ? 1 : 1.5)}
         />
-        <ChromeScene offsetX={offsetX} offsetY={offsetY} size={scale} />
+        <ChromeScene offsetX={offsetX} offsetY={offsetY} size={scale} ui={ui} hover={hover} />
       </Canvas>
+
+      <svg className="orbit-lines" aria-hidden="true">
+        {list.map((s, i) => (
+          <line key={s.label} ref={(el) => (ui.current.lines[i] = el)} />
+        ))}
+      </svg>
+
+      {list.map((s, i) => (
+        <a
+          key={s.label}
+          ref={(el) => (ui.current.chips[i] = el)}
+          className="orbit-tag"
+          href={s.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onPointerEnter={() => (hover.current = true)}
+          onPointerLeave={() => (hover.current = false)}
+        >
+          {s.label} <span>↗</span>
+        </a>
+      ))}
     </div>
   );
 }

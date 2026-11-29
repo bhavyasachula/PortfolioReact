@@ -155,7 +155,7 @@ function ChromeScene({ offsetX, offsetY, size }) {
     <>
       <color attach="background" args={["#0b0b0d"]} />
       <ChromeEnvironment />
-      <ambientLight intensity={0.1} />
+      <ambientLight intensity={0.2} />
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
       <OrbitSystem elapsed={elapsed} offsetX={offsetX} offsetY={offsetY} size={size} />
     </>
@@ -196,7 +196,7 @@ export default function ChromeOrbit({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`chrome-orbit ${className}`} style={{ width: "100%", height: "800px" }}>
+    <div ref={wrapRef} className={`chrome-orbit ${className}`} style={{ width: "100%", height: "850px" }}>
       <Canvas
         frameloop={inView && tabVisible ? "always" : "never"}
         dpr={dpr}

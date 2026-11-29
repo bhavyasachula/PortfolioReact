@@ -11,7 +11,7 @@ const CONFIG = {
   bandThickness: 0.03,
   roughness: 0.06,
   iridescence: 0.25,
-  speed: 0.5,
+  speed: 0.7,
   tilt: 18,
   parallax: 1,
   intro: true,

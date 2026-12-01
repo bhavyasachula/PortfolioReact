@@ -74,7 +74,7 @@
   font-weight: 900;
   line-height: 0.9;
   color: transparent;
-  -webkit-text-stroke: 4px rgba(0, 0, 0, 0.923);
+  -webkit-text-stroke: 4px rgb(255, 255, 255);
 }
 
 .cert-year {

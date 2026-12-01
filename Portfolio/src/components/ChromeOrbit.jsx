@@ -11,7 +11,7 @@ const CONFIG = {
   bandThickness: 0.03,
   roughness: 0.06,
   iridescence: 0.25,
-  speed: 0.7,
+  speed: 0.5,
   tilt: 18,
   parallax: 1,
   intro: true,
@@ -57,7 +57,7 @@ function ChromeEnvironment() {
       <Lightformer form="rect" intensity={4} color="#9b0aef" position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
       <Lightformer form="rect" intensity={4} color="#fc3dff" position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
       <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, -4, -3]} rotation={[Math.PI / 2.4, 0, 0]} scale={[8, 1, 1]} />
-      <Lightformer form="ring" intensity={2.5} color="#ffffff" position={[0, 0, 7]} scale={4} />
+      <Lightformer form="ring" intensity={2.5} color="#ff0db6" position={[0, 0, 7]} scale={4} />
     </Environment>
   );
 }

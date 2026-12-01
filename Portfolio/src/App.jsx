@@ -22,6 +22,8 @@ import ScrollRuler from "./components/ScrollRuler.jsx";
 import Certificates from './components/Certificates.jsx';
 import ChromeOrbit from './components/ChromeOrbit.jsx'
 import Topography from './components/Topography.jsx'
+
+
 function App() {
   const invoiceDispatcherData = {
   title: "Invoice Dispatcher Agent",
@@ -217,11 +219,8 @@ const imageLinks = [
   <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
       <div className='proHeading text-white text-center w-[70%]'>{"{Get In Touch.}"}</div>
     </div>
-  <NewContact></NewContact>
-
- {/* <ChromeOrbit offsetX={1.60} offsetY={-0.15} scale={1.2}></ChromeOrbit> */}
- 
-
+  {/* <NewContact></NewContact> */}
+  <ChromeOrbit offsetX={1.2} offsetY={-0.13} scale={1.2} />
  </>
   )
 }

@@ -39,7 +39,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 11px;
+  padding: 9px 15px;
   background: #0c0c0b;
   border: 1px solid #e8e5dc;
   color: #e8e5dc;
@@ -54,4 +54,5 @@
 .orbit-tag:hover {
   background: #e8e5dc;
   color: #0c0c0b;
+ 
 }

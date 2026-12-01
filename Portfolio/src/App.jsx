@@ -220,7 +220,11 @@ const imageLinks = [
       <div className='proHeading text-white text-center w-[70%]'>{"{Get In Touch.}"}</div>
     </div>
   {/* <NewContact></NewContact> */}
+  <section className="relative h-screen overflow-hidden bg-[#080808]">
+  <div className="absolute inset-0">
   <ChromeOrbit offsetX={1.2} offsetY={-0.13} scale={1.2} />
+  </div>  
+ </section>
  </>
   )
 }

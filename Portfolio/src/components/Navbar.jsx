@@ -4,7 +4,7 @@ import { scroller } from "react-scroll";
 import { useBlobTransition, BlobOverlay } from "./BlobTransition";
 
 import galaxyStar from "../assets/galaxyStar.png";
-
+import circle from "../assets/usableimgForPort.jpg"
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 

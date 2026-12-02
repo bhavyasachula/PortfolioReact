@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { scroller } from "react-scroll";
-
 import { useBlobTransition, BlobOverlay } from "./BlobTransition";
-
+import RollText from "./RollText";
 import galaxyStar from "../assets/galaxyStar.png";
-import circle from "../assets/usableimgForPort.jpg"
+import circle from "../assets/usableimgForPort.jpg";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -15,10 +14,9 @@ function Navbar() {
     { to: "about", label: "About" },
     { to: "TechStack", label: "Tech Stack" },
     { to: "projects", label: "Work" },
-     { to: "activity", label:"Activity"},
-    { to: "certificates", label:"Certs"},
+    { to: "activity", label: "Activity" },
+    { to: "certificates", label: "Certs" },
     { to: "contact", label: "Let's Talk" },
-   
   ];
 
   function goTo(id) {
@@ -50,11 +48,7 @@ function Navbar() {
                 onClick={() => goTo(link.to)}
                 style={{ cursor: "pointer" }}
               >
-                <span className="reel-inner">
-                  <span className="reel-text">{link.label}</span>
-
-                  <span className="reel-text">{link.label}</span>
-                </span>
+                <RollText text={link.label} />
               </span>
             </li>
           ))}
@@ -64,14 +58,11 @@ function Navbar() {
           className={`hamburger ${menuOpen ? "open" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
-
-          
-        ><span></span>
-        <span></span>
-        <span></span>
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-
-        
       </nav>
 
       <div className={`mobile-menu-overlay ${menuOpen ? "active" : ""}`}>

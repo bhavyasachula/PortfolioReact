@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 const CHARS = "!<>-_/[]{}=+*^?#$%&01";
+// !<>-_/[]{}=+*^?#$%&01 ▘▛▜▞
 const STEPS = 2; // random chars rolled through before landing
 
 export default function RollText({ text }) {

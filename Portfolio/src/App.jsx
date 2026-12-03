@@ -222,7 +222,7 @@ const imageLinks = [
   {/* <NewContact></NewContact> */}
   <section className="relative h-screen overflow-hidden bg-[#080808]">
   <div className="absolute inset-0">
-  <ChromeOrbit offsetX={1.2} offsetY={-0.13} scale={1.2} />
+  <ChromeOrbit offsetX={1.15} offsetY={-0.10} scale={1.15} />
   </div>  
  </section>
  </>

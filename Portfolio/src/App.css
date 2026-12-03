@@ -79,7 +79,8 @@ nav {
 .navbar {
   
   --nav-bg: #040204;          
-  font-family: "nabla", system-ui;
+  font-family: "nabla";
+  font-weight: 900;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -214,10 +215,11 @@ nav a {
 
 /* roll animation */
 .roll-text {
+  
   display: flex;
   height: 40px;
-  color: #E0D4FF;
-  font-weight: 500;
+  color: #ffffff;
+  font-weight: 900;
   font-size: 16px;
   white-space: nowrap;
 }

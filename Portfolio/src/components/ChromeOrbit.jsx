@@ -50,14 +50,14 @@ function ChromeEnvironment() {
   return (
     <Environment resolution={512} frames={1} background={false}>
       <color attach="background" args={["#050505"]} />
-      <Lightformer form="rect" intensity={6} color="#ffffff" position={[0, 5, -6]} scale={[14, 2.5, 1]} />
+      <Lightformer form="rect" intensity={6} color="#af4bed" position={[0, 5, -6]} scale={[14, 2.5, 1]} />
       <Lightformer form="rect" intensity={4} color="#ffffff" position={[-6, 1, 2]} rotation={[0, Math.PI / 2.5, 0]} scale={[8, 1.2, 1]} />
       <Lightformer form="rect" intensity={5} color="#ffffff" position={[6, 0, 3]} rotation={[0, -Math.PI / 2.5, 0]} scale={[10, 0.8, 1]} />
       {/* purple + blue reflections */}
-      <Lightformer form="rect" intensity={4} color="#9b0aef" position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
-      <Lightformer form="rect" intensity={4} color="#fc3dff" position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
+      <Lightformer form="rect" intensity={4} color="#ffffff" position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
+      <Lightformer form="rect" intensity={4} color="#ffffff" position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
       <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, -4, -3]} rotation={[Math.PI / 2.4, 0, 0]} scale={[8, 1, 1]} />
-      <Lightformer form="ring" intensity={2.5} color="#ff0db6" position={[0, 0, 7]} scale={4} />
+      <Lightformer form="ring" intensity={2.5} color="#ff0dc3" position={[0, 0, 7]} scale={4} />
     </Environment>
   );
 }

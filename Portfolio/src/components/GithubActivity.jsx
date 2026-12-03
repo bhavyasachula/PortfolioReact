@@ -7,29 +7,34 @@ const USER = "bhavyasachula";
 const CELL = 21;
 const GAP = 4;
 const STEP_MS = 20;
+const PULSE_COUNT = 12;
 
 const isBright = (el) => {
   const cs = getComputedStyle(el);
-  const c = (cs.backgroundColor + cs.fill).replace(/\s/g, "");
-  return c.includes("rgb(251,68,184)");
+  return (cs.backgroundColor + cs.fill).replace(/\s/g, "").includes("rgb(251,68,184)");
 };
 
 function CountUp({ value, go }) {
-  const [n, setN] = useState(0);
+  const ref = useRef(null);
   useEffect(() => {
-    if (!go) return;
+    if (!go || !ref.current) return;
     let raf;
-    const start = performance.now();
     const dur = 2400;
-    const tick = (t) => {
-      const p = Math.min((t - start) / dur, 1);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
+    const t0 = setTimeout(() => {
+      const start = performance.now();
+      const tick = (t) => {
+        const p = Math.min((t - start) / dur, 1);
+        ref.current.textContent = Math.round(value * (1 - Math.pow(1 - p, 3))).toLocaleString();
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, 300);
+    return () => {
+      clearTimeout(t0);
+      cancelAnimationFrame(raf);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, [go, value]);
-  return <>{n.toLocaleString()}</>;
+  return <span ref={ref}>0</span>;
 }
 
 export default function GithubActivity() {
@@ -47,78 +52,110 @@ export default function GithubActivity() {
 
   useEffect(() => {
     const graph = graphRef.current;
-    let timer;
+    const section = sectionRef.current;
+    const loops = [];
+    let mo, ioPause, ioPlay, glowTimer, cancelled = false;
     let played = false;
+
+    const findCells = () => {
+      let nodes = [...graph.querySelectorAll("rect")];
+      if (nodes.length < 100) nodes = [...graph.querySelectorAll("*")];
+      return nodes.filter((el) => {
+        const r = el.getBoundingClientRect();
+        return Math.abs(r.width - CELL) < 1.5 && Math.abs(r.height - CELL) < 1.5;
+      });
+    };
+
+    const run = (cells) => {
+      // READ pass
+      const rects = cells.map((c) => c.getBoundingClientRect());
+      const bright = cells.map(isBright);
+      const minLeft = Math.min(...rects.map((r) => r.left));
+      const minTop = Math.min(...rects.map((r) => r.top));
+
+      // WRITE pass
+      let maxDelay = 0;
+      cells.forEach((c, i) => {
+        const col = Math.round((rects[i].left - minLeft) / (CELL + GAP));
+        const row = Math.round((rects[i].top - minTop) / (CELL + GAP));
+        const delay = col * STEP_MS + row * 8;
+        maxDelay = Math.max(maxDelay, delay);
+        c.style.transformBox = "fill-box";
+        c.style.transformOrigin = "center";
+        c.animate(
+          [
+            { opacity: 0, transform: "scale(0.2)" },
+            { opacity: 1, transform: "scale(1.15)", offset: 0.6 },
+            { opacity: 1, transform: "scale(1)" },
+          ],
+          { duration: 600, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+        );
+      });
+
+      // glow after reveal is fully done
+      glowTimer = setTimeout(() => {
+        if (cancelled) return;
+        const brights = cells.filter((_, i) => bright[i]);
+        brights.forEach((c) => (c.style.filter = "drop-shadow(0 0 6px rgba(251,68,184,.7))"));
+        brights
+          .sort(() => Math.random() - 0.5)
+          .slice(0, PULSE_COUNT)
+          .forEach((c) => {
+            loops.push(
+              c.animate([{ opacity: 1 }, { opacity: 0.55 }, { opacity: 1 }], {
+                duration: 2200 + Math.random() * 2000,
+                delay: Math.random() * 2000,
+                iterations: Infinity,
+                easing: "ease-in-out",
+              })
+            );
+          });
+
+        // pause pulses when section is off-screen
+        ioPause = new IntersectionObserver(([e]) => {
+          loops.forEach((a) => (e.isIntersecting ? a.play() : a.pause()));
+        });
+        ioPause.observe(section);
+      }, maxDelay + 650);
+    };
 
     const play = () => {
       setGo(true);
-      let tries = 0;
-      timer = setInterval(() => {
-        tries++;
-        const cells = [...graph.querySelectorAll("*")].filter((el) => {
-          const r = el.getBoundingClientRect();
-          return Math.abs(r.width - CELL) < 1.5 && Math.abs(r.height - CELL) < 1.5;
-        });
-        if (cells.length < 100 && tries < 50) return;
-        clearInterval(timer);
-
-        const rects = cells.map((c) => c.getBoundingClientRect());
-        const minLeft = Math.min(...rects.map((r) => r.left));
-        const minTop = Math.min(...rects.map((r) => r.top));
-
-        cells.forEach((c, i) => {
-          const col = Math.round((rects[i].left - minLeft) / (CELL + GAP));
-          const row = Math.round((rects[i].top - minTop) / (CELL + GAP));
-          const delay = col * STEP_MS + row * 8;
-
-          c.style.transformBox = "fill-box";
-          c.style.transformOrigin = "center";
-
-          const reveal = c.animate(
-            [
-              { opacity: 0, transform: "scale(0.2)", filter: "brightness(2.2)" },
-              { opacity: 1, transform: "scale(1.15)", filter: "brightness(1.8)", offset: 0.6 },
-              { opacity: 1, transform: "scale(1)", filter: "brightness(1)" },
-            ],
-            { duration: 600, delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
-          );
-
-          if (isBright(c)) {
-            reveal.onfinish = () => {
-              c.animate(
-                [
-                  { filter: "drop-shadow(0 0 0 rgba(251,68,184,0))" },
-                  { filter: "drop-shadow(0 0 8px rgba(251,68,184,.9))" },
-                  { filter: "drop-shadow(0 0 0 rgba(251,68,184,0))" },
-                ],
-                {
-                  duration: 2200 + Math.random() * 2000,
-                  delay: Math.random() * 3000,
-                  iterations: Infinity,
-                  easing: "ease-in-out",
-                }
-              );
-            };
-          }
-        });
-      }, 100);
+      const tryRun = () => {
+        const cells = findCells();
+        if (cells.length < 100) return false;
+        mo?.disconnect();
+        run(cells);
+        return true;
+      };
+      if (tryRun()) return;
+      let raf;
+      mo = new MutationObserver(() => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(tryRun);
+      });
+      mo.observe(graph, { childList: true, subtree: true });
     };
 
-    const io = new IntersectionObserver(
+    ioPlay = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !played) {
           played = true;
+          ioPlay.disconnect();
           play();
-          io.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.15, rootMargin: "0px 0px 300px 0px" }
     );
-    io.observe(sectionRef.current);
+    ioPlay.observe(section);
 
     return () => {
-      io.disconnect();
-      clearInterval(timer);
+      cancelled = true;
+      ioPlay?.disconnect();
+      ioPause?.disconnect();
+      mo?.disconnect();
+      clearTimeout(glowTimer);
+      loops.forEach((a) => a.cancel());
     };
   }, []);
 
@@ -167,7 +204,7 @@ export default function GithubActivity() {
 
       {total !== null && (
         <p className="activity-count">
-          <b><CountUp value={total} go={go} /></b> contributions 
+          <b><CountUp value={total} go={go} /></b> contributions
         </p>
       )}
     </section>

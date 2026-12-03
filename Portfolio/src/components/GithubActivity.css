@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nabla&family=Syne:wght@600&display=swap");
 
 .activity-section {
   min-height: 100vh;
@@ -34,13 +34,15 @@
   pointer-events: none;
   user-select: none;
   z-index: 0;
+   font-size: clamp(5rem, 14vw, 14rem);
+  transform: translateZ(0);
 }
 
 .github-activity {
   position: relative;
   z-index: 1;
   max-width: 100%;
-  overflow-x: scroll;
+  overflow-x: auto;
   overflow-y: visible;
   padding: 16px 0;
   scrollbar-width: none;
@@ -65,7 +67,7 @@
   position: relative;
   z-index: 1;
   margin: 48px 0 0;
-  font-family: "syne", monospace;
+  font-family: "syne", sans-serif;
   font-size: 1rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -78,6 +80,7 @@
   letter-spacing: -0.02em;
   margin-right: 6px;
 }
+
 
 @media (max-width: 760px) {
   .activity-section { padding: 80px 12px; }

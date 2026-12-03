@@ -193,7 +193,7 @@ const imageLinks = [
 
 
  <div className='HeroText select-none' >
-  HI,I m BHAVYA
+  HI, I'M BHAVYA
 </div> 
   </div>
 

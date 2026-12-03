@@ -194,12 +194,13 @@ nav a {
 }
 
 .reel-link:hover {
+  /* box-shadow: inset 0px 4px 12px hsla(0, 1%, 31%, 0.33); */ 
 }
 
 .desktop-links li:last-child .reel-link {
   border: 1px solid rgb(138, 6, 136);
   display: block;
-  background: #ad08a0;
+  background: #bb1dae;
   overflow: hidden;
   height: 40px;
   padding: 0 20px;

@@ -261,9 +261,8 @@ nav a {
 
 .HeroText {
   font-family: "Nabla", system-ui;
-  font-size: 78px;
-  font-weight: 700;
-  letter-spacing: -2px;
+  font-size: 108px;
+  letter-spacing: -1px;
   color: white;
   position: absolute;
   top: 50%;

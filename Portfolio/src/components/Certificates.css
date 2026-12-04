@@ -70,7 +70,7 @@
 
 .cert-index {
   font-family: "Space Grotesk";
-  font-size: clamp(4rem, 8vw, 7rem);
+  font-size: clamp(7rem, 8vw, 7rem);
   font-weight: 900;
   line-height: 0.9;
   color: transparent;

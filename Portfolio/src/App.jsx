@@ -217,12 +217,11 @@ const imageLinks = [
     </div>
  <Certificates></Certificates>
   <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
-      <div className='proHeading text-white text-center w-[70%]'>{"{Get In Touch.}"}</div>
+      <div className='proHeading text-white text-center w-[70%]' id='contact'>{"{Get In Touch.}"}</div>
     </div>
-  {/* <NewContact></NewContact> */}
   <section className="relative h-screen overflow-hidden bg-[#080808]">
   <div className="absolute inset-0">
-  <ChromeOrbit offsetX={1.15} offsetY={-0.10} scale={1.15} />
+  <ChromeOrbit offsetX={1.15} offsetY={-0.10} scale={1.15} id="contact"/>
   </div>  
  </section>
  

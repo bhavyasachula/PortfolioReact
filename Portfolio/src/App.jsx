@@ -225,6 +225,7 @@ const imageLinks = [
   <ChromeOrbit offsetX={1.15} offsetY={-0.10} scale={1.15} />
   </div>  
  </section>
+ 
  </>
   )
 }

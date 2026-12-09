@@ -79,7 +79,7 @@ export default function GlitterWarp({
   color = "#B19EEF",
   density = 2,
   brightness = 1,
-  starSize = 0.1,
+  starSize = 0.07,
   focalDepth = 0.05,
   turbulence = 0,
   autoPlay = true,

@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import numpy from "./assets/numpy.png"
 import ProjectScrollCov from "./components/ProjectScrollCov.jsx"
+import GlitterWarp from './components/GlitterWarp.jsx';
 // import LightTunnel from './components/LightTunnel.jsx';
 import Caraousal from './components/Caraousal.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -193,10 +194,9 @@ const imageLinks = [
 
 
  <div className='HeroText select-none' >
-  HI, I'M BHAVYA
+    I M BHAVYA
 </div> 
   </div>
-
 <About/>
   <TechStackBeam images={imageLinks}  id="TechStack" />   
 
@@ -219,12 +219,19 @@ const imageLinks = [
   <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
       <div className='proHeading text-white text-center w-[70%]' id='contact'>{"{Get In Touch.}"}</div>
     </div>
-  <section className="relative h-screen overflow-hidden bg-[#080808]">
+  {/* <section className="relative h-screen overflow-hidden bg-[#080808]">
   <div className="absolute inset-0">
-  <ChromeOrbit offsetX={1.15} offsetY={-0.10} scale={1.15} id="contact"/>
+
   </div>  
- </section>
- 
+ </section> */}
+<section className="relative min-h-screen bg-[#080808] overflow-hidden">
+  <div className="absolute inset-0 z-0 pointer-events-none">
+    <GlitterWarp color="#fbfbfe" density={4} speed={1} turbulence={0.3} />
+  </div>
+  <div className="relative z-10 h-screen">
+    <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={-0.10} scale={1.15} />
+  </div>
+</section>
  </>
   )
 }

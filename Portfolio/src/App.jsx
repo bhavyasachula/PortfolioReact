@@ -194,7 +194,7 @@ const imageLinks = [
 
 
  <div className='HeroText select-none' >
-    I M BHAVYA
+    HI ,I M BHAVYA
 </div> 
   </div>
 <About/>
@@ -208,16 +208,16 @@ const imageLinks = [
 
 <ProjectScrollCov></ProjectScrollCov>
 <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
-      <div className='proHeading text-white text-center w-[70%]'>{"{Contributions}"}</div>
+      <div className='proHeading text-white text-center w-[70%]'>{"{CONTRIBUTIONS}"}</div>
     </div>
  <GithubActivity></GithubActivity>
 
 <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
-      <div className='proHeading text-white text-center w-[70%]'>{"{Certificates}"}</div>
+      <div className='proHeading text-white text-center w-[70%]'>{"{CERTIFICATES}"}</div>
     </div>
  <Certificates></Certificates>
   <div className='proheadOuter w-[100%] flex justify-center mt-4 items-center'>
-      <div className='proHeading text-white text-center w-[70%]' id='contact'>{"{Get In Touch.}"}</div>
+      <div className='proHeading text-white text-center w-[70%]' id='contact'>{"{GET IN TOUCH.}"}</div>
     </div>
   {/* <section className="relative h-screen overflow-hidden bg-[#080808]">
   <div className="absolute inset-0">
@@ -226,7 +226,7 @@ const imageLinks = [
  </section> */}
 <section className="relative min-h-screen bg-[#080808] overflow-hidden">
   <div className="absolute inset-0 z-0 pointer-events-none">
-    <GlitterWarp color="#fbfbfe" density={4} speed={1} turbulence={0.3} />
+    <GlitterWarp color="#fbfbfe" density={5} speed={1} turbulence={0.3} />
   </div>
   <div className="relative z-10 h-screen">
     <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={-0.10} scale={1.15} />

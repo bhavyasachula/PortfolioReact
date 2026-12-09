@@ -6,7 +6,7 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #080808;
+  background: transparent;
 }
 
 .chrome-orbit canvas {

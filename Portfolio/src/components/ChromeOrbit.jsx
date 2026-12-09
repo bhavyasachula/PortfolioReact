@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
+import {
+  Environment,
+  Lightformer,
+  PerformanceMonitor,
+} from "@react-three/drei";
 import * as THREE from "three";
 import "./chrome.css";
 
@@ -49,15 +53,62 @@ const _b = new THREE.Vector3();
 function ChromeEnvironment() {
   return (
     <Environment resolution={512} frames={1} background={false}>
-      <color attach="background" args={["#050505"]} />
-      <Lightformer form="rect" intensity={6} color="#af4bed" position={[0, 5, -6]} scale={[14, 2.5, 1]} />
-      <Lightformer form="rect" intensity={4} color="#ffffff" position={[-6, 1, 2]} rotation={[0, Math.PI / 2.5, 0]} scale={[8, 1.2, 1]} />
-      <Lightformer form="rect" intensity={5} color="#ffffff" position={[6, 0, 3]} rotation={[0, -Math.PI / 2.5, 0]} scale={[10, 0.8, 1]} />
+    
+      <Lightformer
+        form="rect"
+        intensity={6}
+        color="#af4bed"
+        position={[0, 5, -6]}
+        scale={[14, 2.5, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={4}
+        color="#ffffff"
+        position={[-6, 1, 2]}
+        rotation={[0, Math.PI / 2.5, 0]}
+        scale={[8, 1.2, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={5}
+        color="#ffffff"
+        position={[6, 0, 3]}
+        rotation={[0, -Math.PI / 2.5, 0]}
+        scale={[10, 0.8, 1]}
+      />
       {/* purple + blue reflections */}
-      <Lightformer form="rect" intensity={4} color="#ffffff" position={[-4, -3, 4]} rotation={[0, Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
-      <Lightformer form="rect" intensity={4} color="#ffffff" position={[4, 3, -4]} rotation={[0, -Math.PI / 4, 0]} scale={[6, 1.5, 1]} />
-      <Lightformer form="rect" intensity={2.5} color="#ffffff" position={[0, -4, -3]} rotation={[Math.PI / 2.4, 0, 0]} scale={[8, 1, 1]} />
-      <Lightformer form="ring" intensity={2.5} color="#ff0dc3" position={[0, 0, 7]} scale={4} />
+      <Lightformer
+        form="rect"
+        intensity={4}
+        color="#ffffff"
+        position={[-4, -3, 4]}
+        rotation={[0, Math.PI / 4, 0]}
+        scale={[6, 1.5, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={4}
+        color="#ffffff"
+        position={[4, 3, -4]}
+        rotation={[0, -Math.PI / 4, 0]}
+        scale={[6, 1.5, 1]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={2.5}
+        color="#ffffff"
+        position={[0, -4, -3]}
+        rotation={[Math.PI / 2.4, 0, 0]}
+        scale={[8, 1, 1]}
+      />
+      <Lightformer
+        form="ring"
+        intensity={2.5}
+        color="#ff0dc3"
+        position={[0, 0, 7]}
+        scale={4}
+      />
     </Environment>
   );
 }
@@ -71,7 +122,9 @@ function createRingGeometry() {
   const arc = (cx, cy, a0, a1) => {
     for (let i = 0; i <= STEPS; i++) {
       const a = a0 + ((a1 - a0) * i) / STEPS;
-      pts.push(new THREE.Vector2(R + cx + Math.cos(a) * cr, cy + Math.sin(a) * cr));
+      pts.push(
+        new THREE.Vector2(R + cx + Math.cos(a) * cr, cy + Math.sin(a) * cr),
+      );
     }
   };
   const P = Math.PI;
@@ -108,7 +161,9 @@ function ChromeRing({ index, elapsed, size, speed, ui }) {
     mesh.rotation.z += rs[2] * k;
 
     const p = Math.min(elapsed.current / 1.5, 1);
-    mesh.scale.setScalar(CONFIG.intro ? baseScale * (1 - Math.pow(1 - p, 4)) : baseScale);
+    mesh.scale.setScalar(
+      CONFIG.intro ? baseScale * (1 - Math.pow(1 - p, 4)) : baseScale,
+    );
 
     // chip + leader line: project to screen, clamp inside the canvas
     const chip = ui.current.chips[index];
@@ -158,7 +213,14 @@ function ChromeRing({ index, elapsed, size, speed, ui }) {
         envMapIntensity={1.6}
       />
       <object3D ref={inner} position={[c * R, 0, s * R]} />
-      <object3D ref={outer} position={[c * (R + CONFIG.labelOffset), 0, s * (R + CONFIG.labelOffset)]} />
+      <object3D
+        ref={outer}
+        position={[
+          c * (R + CONFIG.labelOffset),
+          0,
+          s * (R + CONFIG.labelOffset),
+        ]}
+      />
     </mesh>
   );
 }
@@ -174,15 +236,32 @@ function OrbitSystem({ elapsed, offsetX, offsetY, size, ui, hover }) {
     elapsed.current += delta;
 
     // hovering a chip slows the rings so it's easy to click
-    speed.current = THREE.MathUtils.damp(speed.current, hover.current ? 0.12 : 1, 4, delta);
+    speed.current = THREE.MathUtils.damp(
+      speed.current,
+      hover.current ? 0.12 : 1,
+      4,
+      delta,
+    );
 
     const targetX =
       THREE.MathUtils.degToRad(CONFIG.tilt) +
       (CONFIG.interactive ? state.pointer.y * CONFIG.parallax * 0.12 : 0);
-    const targetZ = CONFIG.interactive ? -state.pointer.x * CONFIG.parallax * 0.12 : 0;
+    const targetZ = CONFIG.interactive
+      ? -state.pointer.x * CONFIG.parallax * 0.12
+      : 0;
 
-    group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetX, 3, delta);
-    group.rotation.z = THREE.MathUtils.damp(group.rotation.z, targetZ, 3, delta);
+    group.rotation.x = THREE.MathUtils.damp(
+      group.rotation.x,
+      targetX,
+      3,
+      delta,
+    );
+    group.rotation.z = THREE.MathUtils.damp(
+      group.rotation.z,
+      targetZ,
+      3,
+      delta,
+    );
     group.position.x = offsetX;
     group.position.y = offsetY;
   });
@@ -190,7 +269,14 @@ function OrbitSystem({ elapsed, offsetX, offsetY, size, ui, hover }) {
   return (
     <group ref={groupRef}>
       {Array.from({ length: CONFIG.rings }, (_, i) => (
-        <ChromeRing key={i} index={i} elapsed={elapsed} size={size} speed={speed} ui={ui} />
+        <ChromeRing
+          key={i}
+          index={i}
+          elapsed={elapsed}
+          size={size}
+          speed={speed}
+          ui={ui}
+        />
       ))}
     </group>
   );
@@ -200,11 +286,17 @@ function ChromeScene({ offsetX, offsetY, size, ui, hover }) {
   const elapsed = useRef(0);
   return (
     <>
-      <color attach="background" args={["#080808"]} />
       <ChromeEnvironment />
       <ambientLight intensity={0.1} />
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
-      <OrbitSystem elapsed={elapsed} offsetX={offsetX} offsetY={offsetY} size={size} ui={ui} hover={hover} />
+      <OrbitSystem
+        elapsed={elapsed}
+        offsetX={offsetX}
+        offsetY={offsetY}
+        size={size}
+        ui={ui}
+        hover={hover}
+      />
     </>
   );
 }
@@ -222,7 +314,9 @@ export default function ChromeOrbit({
   const hover = useRef(false);
   const [inView, setInView] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
-  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
+  const isMobile =
+    typeof window !== "undefined" &&
+    window.matchMedia("(max-width: 768px)").matches;
   const [dpr, setDpr] = useState(isMobile ? 1 : 1.5);
   const list = socials.slice(0, CONFIG.rings);
 
@@ -251,17 +345,24 @@ export default function ChromeOrbit({
         camera={{ position: [0, 0, 4.8], fov: 38 }}
         gl={{
           antialias: true,
-          alpha: false,
+          alpha: true,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.1,
         }}
+        onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       >
         <PerformanceMonitor
           onDecline={() => setDpr(1)}
           onIncline={() => setDpr(isMobile ? 1 : 1.5)}
         />
-        <ChromeScene offsetX={offsetX} offsetY={offsetY} size={scale} ui={ui} hover={hover} />
+        <ChromeScene
+          offsetX={offsetX}
+          offsetY={offsetY}
+          size={scale}
+          ui={ui}
+          hover={hover}
+        />
       </Canvas>
 
       <svg className="orbit-lines" aria-hidden="true">

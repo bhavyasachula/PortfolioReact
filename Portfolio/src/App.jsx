@@ -232,7 +232,7 @@ const imageLinks = [
       WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
     }}
   >
-    <GlitterWarp color="#fbfbfe" density={6} speed={1} turbulence={0.5} brightness={1.5} focalDepth={0.15}/>
+    <GlitterWarp color="#fbfbfe" density={6} speed={1} turbulence={0.5} brightness={1.2} focalDepth={0.15}/>
   </div>
   <div className="relative z-10 h-screen">
     <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={-0.10} scale={1.19} />

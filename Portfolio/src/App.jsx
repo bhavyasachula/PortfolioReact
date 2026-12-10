@@ -225,12 +225,20 @@ const imageLinks = [
   </div>  
  </section> */}
 <section className="relative min-h-screen bg-[#080808] overflow-hidden">
-  <div className="absolute inset-0 z-0 pointer-events-none">
-    <GlitterWarp color="#fbfbfe" density={5} speed={1} turbulence={0.3} />
+  <div
+    className="absolute inset-0 z-0 pointer-events-none"
+    style={{
+      maskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
+      WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
+    }}
+  >
+    <GlitterWarp color="#fbfbfe" density={5} speed={1} turbulence={0.5} focalDepth={0.15}/>
   </div>
   <div className="relative z-10 h-screen">
     <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={-0.10} scale={1.15} />
+
   </div>
+  
 </section>
  </>
   )

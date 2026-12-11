@@ -23,7 +23,7 @@ import ScrollRuler from "./components/ScrollRuler.jsx";
 import Certificates from './components/Certificates.jsx';
 import ChromeOrbit from './components/ChromeOrbit.jsx'
 import Topography from './components/Topography.jsx'
-
+import headingImg from "./assets/HeadingImg.png";
 
 
 function App() {
@@ -77,27 +77,6 @@ const imageLinks = [
       "https://images.seeklogo.com/logo-png/35/1/tailwind-css-logo-png_seeklogo-354675.png",
       "https://karankrishnani.com/images/vercel-logo.webp",
     ];
-
-  const frameRef = useRef(null);
-
-  function handleMouseMove(e) {
-    const el = frameRef.current;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -7;
-    const rotateY = ((x - centerX) / centerX) * -7;
-
-    el.style.transform = `perspective(1000px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(1.06)`;
-  }
-
-  function handleMouseLeave() {
-    frameRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-  }
 
   return (
    <>
@@ -194,9 +173,14 @@ const imageLinks = [
 />
 
 
- <div className='HeroText select-none' >
-    HI ,I M BHAVYA
-</div> 
+ <div className="HeroText select-none pointer-events-none z-10 w-full max-w-5xl px-4 flex justify-center">
+  <img
+    src={headingImg}
+    alt="Hi I'm Bhavya"
+    className="w-full h-auto object-contain"
+  />
+</div>
+  
   </div>
 <About/>
   <TechStackBeam images={imageLinks}  id="TechStack" />   
@@ -233,7 +217,7 @@ const imageLinks = [
       WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
     }}
   >
-    {/* <GlitterWarp color="#fbfbfe" density={1} speed={0.5} turbulence={0.5} brightness={1} focalDepth={0.15}/> */}
+    <GlitterWarp color="#fbfbfe" density={5} speed={0.5} turbulence={0.5} brightness={1} focalDepth={0.15}/>
   </div>
   <div className="relative z-10 h-screen">
     <ChromeOrbit className="h-full w-full" offsetX={1.2} offsetY={-0.1} speed={1} scale={1.14} />

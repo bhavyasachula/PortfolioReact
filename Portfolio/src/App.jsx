@@ -23,6 +23,7 @@ import ScrollRuler from "./components/ScrollRuler.jsx";
 import Certificates from './components/Certificates.jsx';
 import ChromeOrbit from './components/ChromeOrbit.jsx'
 import Topography from './components/Topography.jsx'
+import SteelContactCard from './components/SteelCard.jsx';
 
 
 function App() {
@@ -232,13 +233,12 @@ const imageLinks = [
       WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
     }}
   >
-    <GlitterWarp color="#fbfbfe" density={6} speed={1} turbulence={0.5} brightness={1.2} focalDepth={0.15}/>
+    {/* <GlitterWarp color="#fbfbfe" density={1} speed={0.5} turbulence={0.5} brightness={1} focalDepth={0.15}/> */}
   </div>
   <div className="relative z-10 h-screen">
-    <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={-0.10} scale={1.19} />
-
+    <ChromeOrbit className="h-full w-full" offsetX={1.15} offsetY={0} scale={1.19} />
+   
   </div>
-  
 </section>
  </>
   )

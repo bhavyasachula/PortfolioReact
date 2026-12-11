@@ -53,7 +53,6 @@ const _b = new THREE.Vector3();
 function ChromeEnvironment() {
   return (
     <Environment resolution={512} frames={1} background={false}>
-    
       <Lightformer
         form="rect"
         intensity={6}
@@ -110,6 +109,60 @@ function ChromeEnvironment() {
         scale={4}
       />
     </Environment>
+  );
+}
+
+function StarField({ count = 800, depth = 70, speed = 5 }) {
+  const ref = useRef();
+  const { positions, colors } = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 40;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 26;
+      positions[i * 3 + 2] = 4 - Math.random() * depth;
+    }
+    return { positions, colors };
+  }, [count, depth]);
+
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 1 / 30);
+    const geo = ref.current.geometry;
+    const p = geo.attributes.position.array;
+    const c = geo.attributes.color.array;
+    for (let i = 0; i < count; i++) {
+      let z = p[i * 3 + 2] + speed * delta;
+      if (z > 4) {
+        z -= depth; // recycle far away
+        p[i * 3] = (Math.random() - 0.5) * 40;
+        p[i * 3 + 1] = (Math.random() - 0.5) * 26;
+      }
+      p[i * 3 + 2] = z;
+      // faint far away, bright as it approaches, fades right before camera
+      const t = 1 - (4 - z) / depth;
+      const b =
+        Math.max(0, Math.min(1, t * t * 1.4)) * Math.min(1, (4 - z) / 1.5);
+      c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = b;
+    }
+    geo.attributes.position.needsUpdate = true;
+    geo.attributes.color.needsUpdate = true;
+  });
+
+  return (
+    <points ref={ref} frustumCulled={false}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.05}
+        sizeAttenuation
+        vertexColors
+        transparent
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </points>
   );
 }
 
@@ -289,6 +342,7 @@ function ChromeScene({ offsetX, offsetY, size, ui, hover }) {
       <ChromeEnvironment />
       <ambientLight intensity={0.1} />
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
+      <StarField />
       <OrbitSystem
         elapsed={elapsed}
         offsetX={offsetX}

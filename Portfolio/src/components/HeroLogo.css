@@ -1,0 +1,162 @@
+.hl {
+  position: relative;
+  width: min(700px, 92vw);
+  aspect-ratio: 1344/756;
+  margin-inline: auto;
+}
+.hl-float {
+  position: absolute;
+  inset: 0;
+}
+.hl--float .hl-float {
+  animation: hl-float 7s ease-in-out infinite;
+}
+
+/* entrance: spikes -> text -> stars */
+.hl-in {
+  position: absolute;
+  inset: 0;
+  animation: hl-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hl-in--spikes {
+  animation-name: hl-in-spikes;
+}
+.hl-in--text {
+  animation-delay: 0.35s;
+}
+.hl-in--stars {
+  animation-name: hl-fade;
+  animation-delay: 0.9s;
+  animation-duration: 1.2s;
+}
+
+/* parallax (vars set from JS) */
+.hl-par {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s ease-out;
+}
+.hl-par--spikes {
+  transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px));
+}
+.hl-par--text {
+  transform: translate(calc(var(--px, 0) * 3px), calc(var(--py, 0) * 2px));
+}
+.hl-par--stars {
+  transform: translate(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 7px));
+}
+
+.hl-img {
+  position: absolute;
+  inset: 0;
+  background: var(--img) center/100% 100% no-repeat;
+}
+
+/* shine sweep, clipped to the layer's own shape */
+.hl-shine {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--img) center/100% 100% no-repeat;
+  mask: var(--img) center/100% 100% no-repeat;
+  background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 58%
+    )
+    100% 0/300% 100% no-repeat;
+  animation: hl-sweep 6s ease-in-out 1.6s infinite;
+}
+.hl-par--spikes .hl-shine {
+  opacity: 0.5;
+  animation-delay: 1.9s;
+}
+
+/* star twinkle: one stars.png, four clipped groups */
+.hl-star {
+  position: absolute;
+  inset: 0;
+  background: var(--img) center/100% 100% no-repeat;
+  animation: hl-twinkle 3.6s ease-in-out infinite;
+}
+.hl-star--a {
+  clip-path: inset(0 36% 55% 36%);
+  animation-delay: 1.4s;
+}
+.hl-star--b {
+  clip-path: inset(55% 36% 0 36%);
+  animation-delay: 3s;
+}
+.hl-star--c {
+  clip-path: inset(0 66% 0 0);
+  animation-delay: 2.2s;
+  animation-duration: 4.4s;
+}
+.hl-star--d {
+  clip-path: inset(0 0 0 66%);
+  animation-delay: 3.6s;
+  animation-duration: 4s;
+}
+
+@keyframes hl-in-spikes {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hl-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hl-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hl-sweep {
+  0%,
+  60% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+@keyframes hl-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes hl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

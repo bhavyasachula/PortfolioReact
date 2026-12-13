@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./HeroLogo.css";
-
+import textImg from '../assets/Headingimg.png'
 import spikesImg from "../assets/spikes.png";
 import starsImg from "../assets/stars.png";
 

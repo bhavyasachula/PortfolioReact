@@ -192,10 +192,11 @@ nav a {
   border-radius: 999px;
   transition: background 0.35s ease;
 }
-
+/* 
 .reel-link:hover {
-  /* box-shadow: inset 0px 4px 12px hsla(0, 1%, 31%, 0.33); */ 
-}
+  border: 1px solid white;
+  box-shadow: inset 0px 4px 12px hsla(0, 1%, 31%, 0.33); 
+} */
 
 .desktop-links li:last-child .reel-link {
   border: 1px solid rgb(138, 6, 136);

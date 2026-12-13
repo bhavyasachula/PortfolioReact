@@ -24,8 +24,10 @@ import Certificates from './components/Certificates.jsx';
 import ChromeOrbit from './components/ChromeOrbit.jsx'
 import Topography from './components/Topography.jsx'
 import headingImg from "./assets/HeadingImg.png";
-import HeroLogo from './components/HeroLogo.jsx';
+import HeroLogo from './components/HeroLogo.jsx'
+import ContactLeft from './components/ContactLeft.jsx';
 
+// Light takes 8 minutes to get here from the sun. I'll reply faster than that.
 function App() {
   const invoiceDispatcherData = {
   title: "Invoice Dispatcher Agent",
@@ -213,18 +215,15 @@ const imageLinks = [
       WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%)",
     }}
   >
-   <GlitterWarp
-  color="#ffffff"
-  count={1200}
-  speed={2}
-  size={0.07}
-  turbulence={0.5}
-  brightness={2}
-/>
+    <GlitterWarp color="#ffffff" count={1200} speed={2} size={0.07} turbulence={0.5} brightness={2} />
   </div>
+
   <div className="relative z-10 h-screen">
-    <ChromeOrbit className="h-full w-full" offsetX={1.2} offsetY={-0} speed={1} scale={1.19} />
-   
+    <ChromeOrbit className="h-full w-full" offsetX={1.2} offsetY={-0} speed={1} scale={1.15} />
+  </div>
+
+  <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex w-full items-end px-6 pb-20 lg:w-1/2 lg:items-center lg:pb-0 lg:pl-[8vw]">
+    <ContactLeft></ContactLeft>
   </div>
 </section>
  </>

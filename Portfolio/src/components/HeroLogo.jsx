@@ -17,8 +17,8 @@ export default function HeroLogo({ parallax = true, float = false, className = "
     const move = (e) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        el.style.setProperty("--px", e.clientX / window.innerWidth - 0.5);
-        el.style.setProperty("--py", e.clientY / window.innerHeight - 0.5);
+        el.style.setProperty("--px", e.clientX / window.innerWidth - 0.7);
+        el.style.setProperty("--py", e.clientY / window.innerHeight - 0.7);
       });
     };
     window.addEventListener("pointermove", move);

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Font: change both lines together.
-const FONT = "'Tektur', sans-serif";
-const FONT_URL = "https://fonts.googleapis.com/css2?family=Tektur:wght@400;700&display=swap";
+const FONT = "'valorant', sans-serif";
+
 
 const DEFAULT_DESCRIPTION =
   "Light takes 8 minutes to get here from the sun. I'll reply faster than that.";
@@ -187,7 +187,7 @@ export default function ContactLeft({
       style={{ fontFamily: FONT, textShadow: "0 1px 8px rgba(0,0,0,.9)" }}
     >
       <style>{`
-        @import url('${FONT_URL}');
+    
         .cc-track{position:relative;height:44px;width:236px;border-radius:9999px;overflow:hidden;user-select:none;touch-action:none;
           background:transparent;border:1px solid #fff}
         .cc-fill{position:absolute;top:0;bottom:0;left:${PAD}px;right:0;border-radius:9999px;background:#fff;

@@ -23,7 +23,6 @@ import ScrollRuler from "./components/ScrollRuler.jsx";
 import Certificates from './components/Certificates.jsx';
 import ChromeOrbit from './components/ChromeOrbit.jsx'
 import Topography from './components/Topography.jsx'
-import headingImg from "./assets/HeadingImg.png";
 import HeroLogo from './components/HeroLogo.jsx'
 import ContactLeft from './components/ContactLeft.jsx';
 

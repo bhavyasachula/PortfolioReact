@@ -206,7 +206,7 @@ const imageLinks = [
 
   </div>  
  </section> */}
-<section className="relative min-h-screen bg-[#080808] overflow-hidden">
+<section className="relative isolate min-h-screen bg-[#080808] overflow-hidden">
   <div
     className="absolute inset-0 z-0 pointer-events-none"
     style={{

@@ -79,7 +79,7 @@ export default function GlitterWarp({
   fov = 38,
   nearFade = 1.5,
   brightness = 1,
-  twinkle = 0,
+  twinkle = 1,
   soft = true,
   color = "#ffffff",
   resolution = 1,

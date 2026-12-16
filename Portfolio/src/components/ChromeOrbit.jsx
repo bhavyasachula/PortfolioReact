@@ -9,7 +9,7 @@ import * as THREE from "three";
 import "./chrome.css";
 
 const CONFIG = {
-  rings: 4,
+  rings: 5,
   spacing: 0.09,
   bandWidth: 0.085,
   bandThickness: 0.03,
@@ -26,17 +26,19 @@ const CONFIG = {
 const SOCIALS = [
   { label: "GitHub", href: "https://github.com/bhavyasachula" },
   { label: "LinkedIn", href: "https://linkedin.com/in/bhavyasachula" },
-  { label: "X", href: "https://x.com/SachulaBhavya" },
-  { label: "LeetCode", href: "https://leetcode.com/SabkaBaaap" },
+  { label: "X", href: "https://x.com/bhavyasachula" },
+  { label: "LeetCode", href: "https://leetcode.com/bhavyasachula" },
+  { label: "Resume", href: "/resume.pdf" },
 ];
 
-const LABEL_ANGLES = [0.2, 1.75, 3.3, 4.85];
+const LABEL_ANGLES = [0.2, 1.75, 3.3, 4.85,5.2];
 
 const RING_ROTATIONS = [
   [0.1, 0.12, 0.12],
   [1.05, 0.25, 0.62],
   [0.62, 1.08, -0.42],
   [1.42, 0.82, 1.15],
+  [0.85, 0.5, -0.9],
 ];
 
 const RING_SPEEDS = [
@@ -44,6 +46,7 @@ const RING_SPEEDS = [
   [-0.24, 0.38, -0.19],
   [0.2, -0.31, 0.27],
   [-0.37, 0.18, 0.32],
+  [0.28, -0.2, -0.3],
 ];
 
 const R = 1.18;
@@ -135,13 +138,13 @@ function createRingGeometry() {
   pts.push(pts[0].clone());
   return new THREE.LatheGeometry(pts, 192);
 }
-
+let SHARED_GEO;
+const getRingGeometry = () => (SHARED_GEO ??= createRingGeometry());
 function ChromeRing({ index, elapsed, size, speed, ui }) {
   const meshRef = useRef();
   const inner = useRef(); // point on the ring
   const outer = useRef(); // where the chip floats
-  const geometry = useMemo(() => createRingGeometry(), []);
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  const geometry = getRingGeometry();
 
   const rs = RING_SPEEDS[index];
   const ringPosition = index - (CONFIG.rings - 1) / 2;
@@ -202,7 +205,7 @@ function ChromeRing({ index, elapsed, size, speed, ui }) {
       scale={CONFIG.intro ? 0.0001 : baseScale}
     >
       <meshPhysicalMaterial
-        color="#d8d6d0"
+        color="#e3e3db"
         metalness={1}
         roughness={CONFIG.roughness}
         clearcoat={1}
@@ -228,6 +231,22 @@ function ChromeRing({ index, elapsed, size, speed, ui }) {
 function OrbitSystem({ elapsed, offsetX, offsetY, size, ui, hover }) {
   const groupRef = useRef();
   const speed = useRef(1);
+  const material = useMemo(
+  () =>
+    new THREE.MeshPhysicalMaterial({
+      color: "#d8d6d0",
+      metalness: 1,
+      roughness: CONFIG.roughness,
+      clearcoat: 1,
+      clearcoatRoughness: 0.03,
+      iridescence: CONFIG.iridescence,
+      iridescenceIOR: 1.3,
+      iridescenceThicknessRange: [100, 600],
+      envMapIntensity: 1.6,
+    }),
+  []
+);
+useEffect(() => () => material.dispose(), [material]);
 
   useFrame((state, rawDelta) => {
     const group = groupRef.current;
@@ -276,6 +295,7 @@ function OrbitSystem({ elapsed, offsetX, offsetY, size, ui, hover }) {
           size={size}
           speed={speed}
           ui={ui}
+          material={material}
         />
       ))}
     </group>

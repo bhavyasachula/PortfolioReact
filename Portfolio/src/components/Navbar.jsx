@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { scroller } from "react-scroll";
-import { useBlobTransition, BlobOverlay } from "./BlobTransition";
+import { usePuzzleTransition, PuzzleOverlay } from "./PuzzleTransition";
 import RollText from "./RollText";
 import galaxyStar from "../assets/galaxyStar.png";
 import circle from "../assets/usableimgForPort.jpg";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const { canvasRef, play: playBlob } = useBlobTransition();
+   const { overlayRef, svgRef, play } = usePuzzleTransition();
 
   const navLinks = [
     { to: "home", label: "Home" },
@@ -22,7 +22,7 @@ function Navbar() {
   function goTo(id) {
     setMenuOpen(false);
 
-    playBlob(() => {
+    play(() => {
       scroller.scrollTo(id, {
         smooth: false,
         duration: 0,
@@ -33,8 +33,8 @@ function Navbar() {
 
   return (
     <>
-      <BlobOverlay canvasRef={canvasRef} />
-
+      
+    <PuzzleOverlay overlayRef={overlayRef} svgRef={svgRef} />
       <nav className="navbar">
         <div className="nav-logo">
           <img src={galaxyStar} alt="Galaxy Star" />

@@ -28,7 +28,7 @@ const SOCIALS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/bhavyasachula" },
   { label: "X", href: "https://x.com/bhavyasachula" },
   { label: "LeetCode", href: "https://leetcode.com/bhavyasachula" },
-  { label: "Resume", href: "/resume.pdf" },
+  
 ];
 
 const LABEL_ANGLES = [0.2, 1.75, 3.3, 4.85,5.2];

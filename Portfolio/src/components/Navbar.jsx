@@ -18,7 +18,7 @@ function Navbar() {
     { to: "certificates", label: "Certs" },
     { to: "contact", label: "Let's Talk" },
   ];
-
+//
   function goTo(id) {
     setMenuOpen(false);
 
